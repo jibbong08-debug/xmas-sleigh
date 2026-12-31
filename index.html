@@ -20,6 +20,55 @@
 :root{color-scheme:light;--paper:#F3EDDF;--paper2:#E9E1CF;--ink:#1C1A14;--soft:#4A463B;--wash:#857F70;--red:#A8352B;--red2:#C4402F;--green:#3F6B4F;--gold:#D9A441;--cute:"Gaegu","Gowun Batang",sans-serif;--body:"Gowun Batang",serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
+/* 폰을 세로로 들어도 처음부터 가로 화면: 화면 전체를 90도 돌려 그림 */
+html.rot{background:#000;overflow:hidden}
+html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}
+/* 돌린 화면에서는 폰 가로 화면 규칙을 그대로 */
+html.rot .card{padding:10px 14px;max-height:calc(100% - 70px);top:58%}
+html.rot .photo{aspect-ratio:16/8;margin-bottom:6px}
+html.rot .card h2{font-size:24px}
+html.rot .strip button{width:36px;height:34px;font-size:16px}
+html.rot #tut .tutPic{max-width:230px}
+html.rot #tut h2{font-size:21px;margin:0 0 2px}
+html.rot #tut p{font-size:16px}
+html.rot #tut .tutSub{font-size:13px;margin-bottom:6px}
+html.rot #tut .tutBox{padding:8px 16px 12px}
+html.rot #tut .btn{font-size:16px;padding:5px 16px 7px}
+html.rot .home{width:38px;height:38px;font-size:13px;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}
+html.rot .home.startHome{left:calc(max(8px,env(safe-area-inset-left)) + 44px)}
+html.rot .strip{top:max(2px,env(safe-area-inset-top));padding:0 6px 2px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='20'%3E%3Cpath d='M0 7 Q8 17 16 7 T32 7' fill='none' stroke='%23284A30' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M0 7 Q8 17 16 7 T32 7' fill='none' stroke='%23577D4E' stroke-width='1' stroke-dasharray='3 4'/%3E%3C/svg%3E");background-size:32px 20px;background-position:6px 0;max-width:calc(100% - 200px)}
+html.rot .strip button{width:32px;height:48px;padding-top:32px;font-size:10px}
+html.rot .strip button::after{top:10px;width:7px;height:5px;margin-left:-3.5px}
+html.rot .strip button::before{top:14px;width:12px;height:16px;margin-left:-6px;border-width:1.5px}
+html.rot .strip button[aria-current="true"]{font-size:11px}
+html.rot .bag{font-size:14px;padding:3px 10px 5px;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom))}
+html.rot .bag.bagIco{padding:0;font-size:14px}
+html.rot .bag.bagIco svg{width:64px}
+html.rot .bag.bagIco .cnt{font-size:16px}
+html.rot .bag .plus{font-size:16px;top:-14px}
+html.rot .btn{font-size:18px;padding:8px 18px 10px}
+html.rot .btn.ghost{font-size:16px;padding:7px 14px 9px}
+html.rot .nav{margin-top:8px;gap:8px}
+html.rot .nav .btn{font-size:16px;padding:7px 12px 9px}
+html.rot .title{font-size:19px;top:max(6px,env(safe-area-inset-top))}
+html.rot .intro-ui{bottom:max(10px,env(safe-area-inset-bottom));gap:8px}
+html.rot .hint{font-size:15px}
+html.rot .talk{bottom:max(8px,env(safe-area-inset-bottom));padding:10px 16px 8px;border-radius:14px 18px 12px 18px}
+html.rot .talk .who{font-size:15px;top:-14px;padding:1px 10px 3px}
+html.rot .talk p{font-size:17px;min-height:2.4em;margin-top:2px}
+html.rot .talk .row{min-height:36px;margin-top:4px}
+html.rot .talk .row .btn{font-size:16px;padding:7px 16px 9px}
+html.rot .card{width:min(340px,44vw);right:max(10px,env(safe-area-inset-right));top:calc(50% + 22px);max-height:calc(100dvh - 64px);overflow:auto;padding:8px 12px 10px}
+html.rot .card .photo{aspect-ratio:16/8;margin:4px 2px 6px}
+html.rot .card h2{font-size:20px;margin:2px 0 4px}
+html.rot .mon{font-size:15px}
+html.rot .card .txt{font-size:13px}
+html.rot .tag{font-size:11px;margin-top:4px}
+html.rot .bag-panel{padding:10px 14px}
+html.rot .bag-panel h2{font-size:22px}
+html.rot .letter{padding:18px 18px 14px}
+html.rot .letter h2{font-size:26px;margin-bottom:8px}
+html.rot .letter p{font-size:17px;line-height:25px}
 body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);overflow:hidden;-webkit-font-smoothing:antialiased}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 button{font:inherit;color:inherit}
@@ -364,10 +413,10 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 
 @media (max-aspect-ratio:1/1){
-  .strip{left:68px;right:12px;transform:none;max-width:none}
-  .card{left:12px;right:12px;width:auto;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:translateY(12px);max-height:calc(100% - var(--sceneH,240px) - 24px)}
-  .card.on{transform:none}
-  .photo{aspect-ratio:16/10}
+  html:not(.rot) .strip{left:68px;right:12px;transform:none;max-width:none}
+  html:not(.rot) .card{left:12px;right:12px;width:auto;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:translateY(12px);max-height:calc(100% - var(--sceneH,240px) - 24px)}
+  html:not(.rot) .card.on{transform:none}
+  html:not(.rot) .photo{aspect-ratio:16/10}
 }
 @media (max-height:520px) and (min-aspect-ratio:1/1){
   .card{padding:10px 14px;max-height:calc(100% - 70px);top:58%}
@@ -1508,7 +1557,7 @@ function makeTalk(svg) {
       g.setAttribute("transform", TALK_K === 1 ? "" : `translate(${x} ${y}) scale(${TALK_K.toFixed(3)}) translate(${-x} ${-y})`);
       svg.appendChild(g); g.classList.add("on");
       // 말풍선이 위쪽 달 전구 줄과 겹치면(폰 등) 전구 줄을 잠깐 흐리게 → 대사가 앞으로 보임
-      const over = (() => { try { const st = document.getElementById("strip"), a = box.getBoundingClientRect(), b = st && st.getBoundingClientRect(); return !!b && b.width > 0 && a.top < b.bottom - 4 && a.right > b.left && a.left < b.right; } catch (e) { return false; } })();
+      const over = (() => { try { const st = document.getElementById("strip"), a = vRect(box), b = st && vRect(st); return !!b && b.width > 0 && a.top < b.bottom - 4 && a.right > b.left && a.left < b.right; } catch (e) { return false; } })();
       document.body.classList.toggle("talkOver", over);
       clearTimeout(hideT); hideT = setTimeout(() => { g.classList.remove("on"); document.body.classList.remove("talkOver"); }, ms);
       return wait(Math.min(ms, 1800));
@@ -4823,10 +4872,23 @@ const fx = (() => {
   };
 })();
 
+/* ---------- 세로로 든 폰: 화면을 통째로 90도 돌려 늘 가로로 ---------- */
+var VW = innerWidth, VH = innerHeight;
+function applyRot() {
+  const W = innerWidth, H = innerHeight, r = H > W && matchMedia("(pointer:coarse)").matches, b = document.body.style;
+  document.documentElement.classList.toggle("rot", r);
+  if (r) { b.width = H + "px"; b.height = W + "px"; b.transform = `translateX(${W}px) rotate(90deg)`; } else b.width = b.height = b.transform = "";
+  VW = r ? H : W; VH = r ? W : H;
+}
+const isRot = () => document.documentElement.classList.contains("rot");
+// 화면 좌표 → 돌린 화면(게임) 좌표
+function vPt(x, y) { return isRot() ? [y, VH - x] : [x, y]; }
+function vRect(n) { const r = n.getBoundingClientRect(); if (!isRot()) return r; const left = r.top, top = VH - r.right; return { left, top, width: r.height, height: r.width, right: left + r.height, bottom: top + r.width }; }
 /* ---------- 화면 맞추기: 세로 화면이면 그림의 가운데 부분만 ---------- */
 let TALK_K = 1, rotateSkip = false, decLift = false;
 function fit() {
-  const a = innerWidth / innerHeight;
+  applyRot();
+  const a = VW / VH;
   const set = (svg, wide, tall) => {
     if (a < 1) { svg.setAttribute("viewBox", tall); svg.setAttribute("preserveAspectRatio", "xMidYMin meet"); }
     else if (a > 16 / 9) {
@@ -4835,7 +4897,7 @@ function fit() {
     }
     else { svg.setAttribute("viewBox", "0 0 1600 900"); svg.setAttribute("preserveAspectRatio", a >= 1.55 && !phoneL ? "xMidYMid slice" : "xMidYMid meet"); }
   };
-  const phoneL = a >= 1 && innerHeight <= 520;
+  const phoneL = a >= 1 && VH <= 520;
   document.documentElement.classList.toggle("wideFit", a > 16 / 9);
   // 위쪽이 잘리는 만큼 썰매·말풍선을 살짝 내려서 늘 보이게
   const sh = a > 16 / 9 ? Math.min(220, 900 - 1600 / a) : 0;
@@ -4844,14 +4906,14 @@ function fit() {
     const d = decLift ? Math.min(40, Math.max(-30, sh - 80)) : sh;
     n.style.translate = d ? `0px ${d.toFixed(0)}px` : "";
   }
-  TALK_K = phoneL ? Math.min(1.45, Math.max(1, 16 / (30 * Math.min(innerWidth / 1600, innerHeight / 900)))) : 1;
+  TALK_K = phoneL ? Math.min(1.45, Math.max(1, 16 / (30 * Math.min(VW / 1600, VH / 900)))) : 1;
   const coarse = matchMedia("(pointer:coarse)").matches;
   document.getElementById("rotate").classList.toggle("on", a < 1 && coarse && !rotateSkip);
   set(introSvg, 0, "250 40 1100 1180");
   set(flySvg, 0, "170 40 1120 860");
-  if (a < 1) document.documentElement.style.setProperty("--sceneH", (innerWidth * 860 / 1120) + "px");
+  if (a < 1) document.documentElement.style.setProperty("--sceneH", (VW * 860 / 1120) + "px");
   // 시작 화면: 세로면 제목 아래로 그림을 내리고, 그림 밖 여백도 벽·바닥 색으로 이어 칠함
-  const w = innerWidth, h = innerHeight;
+  const w = VW, h = VH;
   let top = 0, sc, oy, floorY;
   if (a < 1) { top = Math.min(90, h * .1); sc = w / 1100; floorY = top + (FLOOR - 40) * sc; }
   else { sc = a >= 1.55 && !phoneL ? Math.max(w / 1600, h / 900) : Math.min(w / 1600, h / 900); oy = (h - 900 * sc) / 2; floorY = oy + FLOOR * sc; }
@@ -4999,7 +5061,7 @@ function warpRun(ms, glitch = false) {
   const wb = booster(warpUnit.bob); wb.power(1.5); wind(warpUnit, true);
   const wSeat = f => { const ss = warpUnit.seatS; ss.replaceChildren(); sieun(ss, { outfit: "xmas", face: f, wave: f === "happy", seated: true }); };
   if (glitch) setTimeout(() => wSeat("aa"), ms * .4);
-  const cx = warpC.getContext("2d"), W2 = warpC.width = innerWidth, H2 = warpC.height = innerHeight;
+  const cx = warpC.getContext("2d"), W2 = warpC.width = VW, H2 = warpC.height = VH;
   const st = Array.from({ length: 90 }, () => ({ x: Math.random() * W2, y: Math.random() * H2, v: 1.2 + Math.random() * 2.6, l: 40 + Math.random() * 220, w: 1 + Math.random() * 3 }));
   const smk = [];
   const orbs = Array.from({ length: 8 }, () => ({ x: Math.random() * W2, y: Math.random() * H2, r: 20 + Math.random() * 60, v: .4 + Math.random() * .6 }));
@@ -5355,7 +5417,7 @@ let finG = null;
 function cineBars(on) { document.body.classList.toggle("cine", on); return wait(700); }
 function introZoom(on, x = FIN.x, y = FIN.y - 130, z = 1.6, ms = 1200) {
   const sv = introSvg, from = sv.__z || 1, to = on ? z : 1;
-  if (on) { const m = sv.getScreenCTM(), r = sv.getBoundingClientRect(), px = m.a * x + m.e - r.left, py = m.d * y + m.f - r.top; sv.style.transformOrigin = `${px.toFixed(0)}px ${py.toFixed(0)}px`; sv.__d = [r.width / 2 - px, r.height * .55 - py]; }
+  if (on) { const m = sv.getScreenCTM(), r = vRect(sv), [px0, py0] = vPt(m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f), px = px0 - r.left, py = py0 - r.top; sv.style.transformOrigin = `${px.toFixed(0)}px ${py.toFixed(0)}px`; sv.__d = [r.width / 2 - px, r.height * .55 - py]; }
   const [dx, dy] = sv.__d || [0, 0];
   sv.style.willChange = "transform"; // 줌 동안 한 장 그림처럼 움직여 렉 줄임
   return tween(ms, t => { const v = from + (to - from) * t, k = (v - 1) / (z - 1 || 1); sv.__z = v; sv.style.transform = v === 1 ? "" : `translate(${(dx * k).toFixed(1)}px, ${(dy * k).toFixed(1)}px) scale(${v.toFixed(3)})`; }, t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2).then(r => { sv.style.willChange = ""; return r; });
@@ -5606,7 +5668,7 @@ function fleeBtn(b) {
   let placed = false, last = 0;
   const jump = (px, py) => {
     const now = performance.now(); if (now - last < 120) return; last = now;
-    const r = b.getBoundingClientRect(), W = innerWidth, H = innerHeight, m = 16;
+    const r = vRect(b), W = VW, H = VH, m = 16;
     if (!placed) { placed = true; b.style.position = "fixed"; b.style.left = r.left + "px"; b.style.top = r.top + "px"; b.style.margin = "0"; b.style.zIndex = 130; document.body.appendChild(b); b.style.transition = "left .28s cubic-bezier(.2,1.4,.4,1), top .28s cubic-bezier(.2,1.4,.4,1)"; b.offsetWidth; }
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     let best = null;
@@ -5619,8 +5681,8 @@ function fleeBtn(b) {
     b.style.left = best.x.toFixed(0) + "px"; b.style.top = best.y.toFixed(0) + "px";
     b.animate([{ rotate: "0deg" }, { rotate: (Math.random() < .5 ? -12 : 12) + "deg" }, { rotate: "0deg" }], { duration: 300 });
   };
-  const near = e => { const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; if (Math.hypot(e.clientX - cx, e.clientY - cy) < Math.max(r.width, r.height) * .5 + 70) jump(e.clientX, e.clientY); };
-  const down = e => { e.preventDefault(); e.stopPropagation(); jump(e.clientX, e.clientY); };
+  const near = e => { const r = vRect(b), cx = r.left + r.width / 2, cy = r.top + r.height / 2, [px, py] = vPt(e.clientX, e.clientY); if (Math.hypot(px - cx, py - cy) < Math.max(r.width, r.height) * .5 + 70) jump(px, py); };
+  const down = e => { e.preventDefault(); e.stopPropagation(); jump(...vPt(e.clientX, e.clientY)); };
   addEventListener("pointermove", near, { passive: true });
   b.addEventListener("pointerdown", down);
   return () => { removeEventListener("pointermove", near); b.remove(); };
