@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="시은이 썰매">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock">
 <title>시은이의 크리스마스 썰매</title>
 <meta name="claude:search" content="먹선 그림체로 그린 크리스마스 이야기 홈페이지. 따뜻한 선물상자 창고에서 썰매에 함께 올라타, 루돌프가 끄는 썰매로 1월부터 12월까지 날아다니며 달마다 선물을 배달하고 그달의 추억 카드를 펼쳐 봅니다. 한지 바탕에 하찮고 귀여운 캐릭터, 계절마다 바뀌는 눈·꽃잎·비·낙엽, 마지막엔 편지가 나옵니다.">
@@ -19,9 +19,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
-:root{color-scheme:only light;--paper:#F3EDDF;--paper2:#E9E1CF;--ink:#1C1A14;--soft:#4A463B;--wash:#857F70;--red:#A8352B;--red2:#C4402F;--green:#3F6B4F;--gold:#D9A441;--cute:"Gaegu","Gowun Batang",sans-serif;--body:"Gowun Batang",serif}
+:root{color-scheme:light dark;--paper:#F3EDDF;--paper2:#E9E1CF;--ink:#1C1A14;--soft:#4A463B;--wash:#857F70;--red:#A8352B;--red2:#C4402F;--green:#3F6B4F;--gold:#D9A441;--cute:"Gaegu","Gowun Batang",sans-serif;--body:"Gowun Batang",serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
+@media (prefers-color-scheme:dark){html,body{background-color:var(--paper);color:var(--ink)}html.rot{background:#000}}
 /* 폰을 세로로 들어도 처음부터 가로 화면: 화면 전체를 90도 돌려 그림 */
 html.rot{background:#000;overflow:hidden}
 html.rot body{position:fixed;left:0;top:0;transform-origin:0 0}
@@ -57,7 +58,7 @@ html.rot .intro-ui{bottom:max(10px,env(safe-area-inset-bottom));gap:8px}
 html.rot .hint{font-size:15px}
 html.rot .talk{bottom:max(8px,env(safe-area-inset-bottom));padding:10px 16px 8px;border-radius:14px 18px 12px 18px}
 html.rot .talk .who{font-size:15px;top:-14px;padding:1px 10px 3px}
-html.rot .talk p{font-size:17px;min-height:2.4em;margin-top:2px}
+html.rot .talk p{font-size:17px;min-height:2.4em;margin-top:14px}
 html.rot .talk .row{min-height:36px;margin-top:4px}
 html.rot .talk .row .btn{font-size:16px;padding:7px 16px 9px}
 html.rot .card{width:min(340px,44vw);right:max(10px,env(safe-area-inset-right));top:calc(50% + 22px);max-height:calc(100dvh - 64px);overflow:auto;padding:8px 12px 10px}
@@ -483,7 +484,7 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .hint{font-size:15px}
   .talk{bottom:max(8px,env(safe-area-inset-bottom));padding:10px 16px 8px;border-radius:14px 18px 12px 18px}
   .talk .who{font-size:15px;top:-14px;padding:1px 10px 3px}
-  .talk p{font-size:17px;min-height:2.4em;margin-top:2px}
+  .talk p{font-size:17px;min-height:2.4em;margin-top:14px}
   .talk .row{min-height:36px;margin-top:4px}
   .talk .row .btn{font-size:16px;padding:7px 16px 9px}
   .card{width:min(340px,44vw);right:max(10px,env(safe-area-inset-right));top:calc(50% + 22px);max-height:calc(100dvh - 64px);overflow:auto;padding:8px 12px 10px}
